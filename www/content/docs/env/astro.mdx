@@ -1,10 +1,14 @@
 ---
-title: Astro
-description: Type-safe environment variables for Astro with the PUBLIC_ prefix.
+title: Validate Environment Variables in Astro with Zod
+description: Validate server and PUBLIC_-prefixed environment variables in Astro with Zod.
 icon: Astro
 ---
 
 Use the root `zod-config` export with `clientPrefix: "PUBLIC_"`.
+
+## Astro's own `astro:env`
+
+Astro also ships `astro:env`, a schema for environment variables declared in `astro.config` with `envField`. Use it if you only need Astro. `loadEnvConfig` is useful when you want the same Zod schemas across frameworks, or Zod features `envField` does not have.
 
 ## Define the schema
 
@@ -57,10 +61,6 @@ export const env = loadEnvConfig({
 ```
 
 For the Deno adapter, Astro's docs read variables with `Deno.env.get()` instead of `process.env`. In that case, pass the server values in `runtimeEnv` yourself.
-
-## Astro's own `astro:env`
-
-Astro also ships `astro:env`, a schema for environment variables declared in `astro.config` with `envField`. Use it if you only need Astro. `loadEnvConfig` is useful when you want the same Zod schemas across frameworks, or Zod features `envField` does not have.
 
 ## See also
 
