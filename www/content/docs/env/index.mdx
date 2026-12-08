@@ -1,5 +1,5 @@
 ---
-title: Type-safe environment variables
+title: Validate Environment Variables with Zod
 description: Validate server and client environment variables with Zod in Next.js, Vite, Astro and TanStack Start.
 ---
 
@@ -11,21 +11,9 @@ Validate environment variables with Zod in apps that have a browser bundle, such
 
 You write one env file. It is validated, synchronously, the first time it is imported. Next.js and Vite also get an optional helper that validates it when the dev server or the build starts.
 
-<Cards>
-  <Card title="Next.js" href="/docs/env/nextjs" />
-  <Card title="Vite" href="/docs/env/vite" />
-  <Card title="Astro" href="/docs/env/astro" />
-  <Card title="TanStack Start" href="/docs/env/tanstack-start" />
-</Cards>
+## Quick start
 
-## Entry points
-
-| Import | Exports | Notes |
-| --- | --- | --- |
-| `zod-config/nextjs` | `loadEnvConfig` | Prefix fixed to `NEXT_PUBLIC_`. `runtimeEnv` needs one entry per `client` and `shared` key, checked by the types. |
-| `zod-config` | `loadEnvConfig` | Pass the prefix as `clientPrefix`, e.g. `"VITE_"` or `"PUBLIC_"`. `runtimeEnv` can be any object, e.g. `import.meta.env`. |
-| `zod-config/nextjs/config` | `withZodConfigEnv` | Node.js only. Validates the env file when Next.js reads its config. |
-| `zod-config/vite` | `zodConfigEnv` | Vite plugin. Validates the env file when `vite dev` or `vite build` starts. |
+Define the variables your app needs in one file. This example passes the public and shared values explicitly through `runtimeEnv`:
 
 ```ts twoslash
 import { z } from 'zod';
@@ -51,6 +39,26 @@ export const env = loadEnvConfig({
 env.DATABASE_URL;
 //  ^?
 ```
+
+If `DATABASE_URL` is missing or invalid, importing this file on the server throws a validation error. `DATABASE_URL` is server-only; `PUBLIC_API_URL` and the shared `NODE_ENV` value can be read in the browser.
+
+Use the guide for your framework to choose its public prefix and wire up `runtimeEnv`.
+
+<Cards>
+  <Card title="Next.js" href="/docs/env/nextjs" />
+  <Card title="Vite" href="/docs/env/vite" />
+  <Card title="Astro" href="/docs/env/astro" />
+  <Card title="TanStack Start" href="/docs/env/tanstack-start" />
+</Cards>
+
+## Entry points
+
+| Import | Exports | Notes |
+| --- | --- | --- |
+| `zod-config/nextjs` | `loadEnvConfig` | Prefix fixed to `NEXT_PUBLIC_`. `runtimeEnv` needs one entry per `client` and `shared` key, checked by the types. |
+| `zod-config` | `loadEnvConfig` | Pass the prefix as `clientPrefix`, e.g. `"VITE_"` or `"PUBLIC_"`. `runtimeEnv` can be any object, e.g. `import.meta.env`. |
+| `zod-config/nextjs/config` | `withZodConfigEnv` | Node.js only. Validates the env file when Next.js reads its config. |
+| `zod-config/vite` | `zodConfigEnv` | Vite plugin. Validates the env file when `vite dev` or `vite build` starts. |
 
 ## Where values come from
 
